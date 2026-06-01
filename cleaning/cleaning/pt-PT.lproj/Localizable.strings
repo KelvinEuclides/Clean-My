@@ -1,0 +1,71 @@
+/* Sidebar & Navigation */
+"NAV_OVERVIEW" = "Visão Geral";
+"NAV_MAINTENANCE" = "MANUTENÇÃO";
+"NAV_OPTIMIZATION" = "Otimização";
+"NAV_CLEANUP" = "LIMPEZA";
+
+/* Overview View */
+"OVERVIEW_TITLE" = "Visão Geral";
+"WELCOME_TITLE" = "O seu Mac está pronto.";
+"WELCOME_SUBTITLE" = "Inicie um Scan Profundo para encontrar ficheiros inúteis e libertar espaço.";
+"SCAN_DEEP" = "Scan Profundo";
+"DISK_GAGE" = "Disco";
+"USED" = "usados";
+"FREE" = "livres";
+"OF" = "de";
+"SCAN_COMPLETED" = "Varredura concluída";
+"CLEAN_COMPLETED" = "Limpeza concluída!";
+"FREED_SPACE" = "Libertou %@";
+"SELECTED" = "Selecionado";
+"BUTTON_CLEAN" = "LIMPAR SELECIONADOS";
+
+/* Maintenance View */
+"MAINT_TITLE" = "Manutenção";
+"MAINT_SUBTITLE" = "Execute tarefas de manutenção para manter o seu Mac rápido e estável.";
+"MAINT_SELECTED_TASKS" = "%d tarefas selecionadas";
+"MAINT_BUTTON" = "Executar Otimização";
+"MAINT_STATUS_PENDING" = "Pendente";
+"MAINT_STATUS_PROCESSING" = "A processar...";
+"MAINT_STATUS_DONE" = "Concluído";
+
+/* Categories */
+"CAT_SYSTEM_NAME" = "Lixo do Sistema";
+"CAT_SYSTEM_SUB" = "Caches, logs e ficheiros técnicos do macOS";
+"CAT_BROWSER_NAME" = "Caches Web";
+"CAT_BROWSER_SUB" = "Dados de navegação e ficheiros offline";
+"CAT_DEV_NAME" = "Desenvolvimento";
+"CAT_DEV_SUB" = "Ficheiros gerados pelo Xcode e CLI tools";
+"CAT_TRASH_NAME" = "Reciclagem";
+"CAT_TRASH_SUB" = "Esvaziar a pasta de lixo do utilizador";
+"CAT_LARGE_NAME" = "Grandes Ficheiros";
+"CAT_LARGE_SUB" = "Ficheiros que ocupam espaço significativo";
+
+/* Tasks */
+"TASK_RAM_NAME" = "Libertar Memória RAM";
+"TASK_RAM_DESC" = "Liberta memória inativa para melhorar a performance.";
+"TASK_DNS_NAME" = "Limpar DNS & Rede";
+"TASK_DNS_DESC" = "Limpa a cache DNS e tabelas de encaminhamento.";
+"TASK_LS_NAME" = "Reparar LaunchServices";
+"TASK_LS_DESC" = "Resolve problemas com o menu 'Abrir com'.";
+"TASK_SPOT_NAME" = "Otimizar Spotlight";
+"TASK_SPOT_DESC" = "Corrige lentidão na pesquisa do sistema.";
+"TASK_NOTIF_NAME" = "Limpar BD de Notificações";
+"TASK_NOTIF_DESC" = "Remove histórico antigo de notificações.";
+"TASK_DOCK_NAME" = "Reset ao Dock & Finder";
+"TASK_DOCK_DESC" = "Reinicia os serviços para aplicar alterações.";
+
+/* Permissions */
+"PERM_FDA_TITLE" = "Acesso Total ao Disco necessário";
+"PERM_FDA_SUB" = "Alguns ficheiros de sistema não podem ser limpos sem permissão. Vá a Definições > Privacidade e Segurança > Acesso Total ao Disco e ative este App.";
+"PERM_FDA_BUTTON" = "Abrir Definições";
+
+/* Common */
+"STATUS_READY" = "Pronto";
+"STATUS_SCANNING" = "Iniciando varredura paralela...";
+"STATUS_CLEANING" = "Limpando ficheiros...";
+"STATUS_OPTIMIZING" = "A otimizar: %@";
+"STATUS_DONE" = "Concluído";
+"CLEAN" = "Limpo";
+"FILE_COUNT" = "%d ficheiros (%@)";
+"LARGEST" = "Maior";
+"%@ %@ %@ %@" = "%@ %@ %@ %@";
