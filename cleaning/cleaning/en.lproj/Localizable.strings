@@ -31,6 +31,8 @@
 /* Categories */
 "CAT_SYSTEM_NAME" = "System Junk";
 "CAT_SYSTEM_SUB" = "macOS technical and temporary files";
+"CAT_SYSTEM_DATA_NAME" = "System Data";
+"CAT_SYSTEM_DATA_SUB" = "App support caches, system images, and pending updates";
 "CAT_BROWSER_NAME" = "Web Caches";
 "CAT_BROWSER_SUB" = "Browsing data and offline files";
 "CAT_DEV_NAME" = "Development";
@@ -39,6 +41,13 @@
 "CAT_TRASH_SUB" = "Empty user's trash folder";
 "CAT_LARGE_NAME" = "Large Files";
 "CAT_LARGE_SUB" = "Files taking up significant space";
+
+/* Items & Details */
+"DET_UPDATE_SNAPSHOTS" = "Snapshots created by pending macOS updates (like macOS Tahoe). Restart your Mac to apply the update and reclaim this space.";
+"ITEM_WALLPAPERS_NAME" = "Aerial Wallpapers & Screensavers";
+"ITEM_APP_CACHES_NAME" = "Third-Party App Caches";
+"ITEM_ANDROID_NAME" = "Android Caches & Emulators";
+"ITEM_UPDATE_SNAPSHOTS_NAME" = "macOS Update Snapshots";
 
 /* Tasks */
 "TASK_RAM_NAME" = "Free Up RAM";
@@ -69,3 +78,35 @@
 "FILE_COUNT" = "%d files (%@)";
 "LARGEST" = "Largest";
 "%@ %@ %@ %@" = "%@ %@ %@ %@";
+
+/* Support & Update Issue */
+"NAV_SUPPORT" = "SUPPORT";
+"NAV_REPORT_ISSUE" = "Report an Issue";
+"UPDATE_ISSUE_TITLE" = "Pending macOS Update Detected";
+"UPDATE_ISSUE_SUB" = "A macOS update has been downloaded and prepared. To reclaim this space, you must install the update and restart your Mac.";
+"UPDATE_ISSUE_BUTTON" = "Open Settings";
+
+/* Storage Categories */
+"CAT_APPS_NAME" = "Applications";
+"CAT_MACOS_NAME" = "macOS";
+"CAT_VM_NAME" = "Virtual Memory";
+"CAT_APP_DATA_NAME" = "App Data";
+"CAT_CACHES_NAME" = "Caches";
+"CAT_DOWNLOADS_NAME" = "Downloads";
+"CAT_PHOTOS_NAME" = "Photos";
+"CAT_DOCUMENTS_NAME" = "Documents";
+"CAT_MAIL_NAME" = "Mail";
+"CAT_FREE_NAME" = "Free";
+
+/* Disclaimer & Navigation */
+"DISCLAIMER_TEXT" = "Disclaimer: The developer is not liable for any data loss or system issues arising from the use of this app. Use at your own risk.";
+"BUTTON_DONE" = "Done";
+"CLEANING_TITLE" = "Cleaning System Junk";
+
+/* Alerts */
+"ALERT_MACOS_TITLE" = "macOS System Files";
+"ALERT_MACOS_DESC" = "macOS contains the core operating system files. These files are read-only and critical to ensure system security and stability.";
+"ALERT_SYSTEM_DATA_TITLE" = "System Data Category";
+"ALERT_SYSTEM_DATA_DESC" = "System Data includes system caches, logs, emulators, and application support files. You can scan and clean these files using the System Junk and System Data sections.";
+"ALERT_GO_TO_CLEANUP" = "Go to Cleanup";
+"ALERT_OK" = "OK";

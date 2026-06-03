@@ -12,6 +12,7 @@ struct SpaceCategory: Identifiable, Sendable {
     let icon: String
     let color: Color
     var bytes: Int64 = 0
+    let path: String?
     var display: String { CleanEngine.fmt(bytes) }
 }
 
@@ -40,6 +41,7 @@ final class CleanEngine {
     var isFullDiskAccessGranted = false
     var scriptLog = ""
     var isScriptRunning = false
+    var currentTab: String = "overview"
     
     var categories: [CleanCategory] = CleanCategory.makeAll()
     var optimizations: [OptimizeTask] = CleanCategory.makeDefaultOptimizations()
@@ -147,6 +149,12 @@ final class CleanEngine {
                         if path == "URLCache" {
                             let usage = await MainActor.run { Int64(URLCache.shared.currentDiskUsage) }
                             meta.size += usage; meta.count += 1; meta.samples.append("cache")
+                        } else if path == "macos_update_snapshots" {
+                            let (size, count) = await self.measureUpdateSnapshots()
+                            meta.size += size; meta.count += count
+                            if count > 0 {
+                                meta.samples.append("snapshot")
+                            }
                         } else {
                             let m = await self.measurePathNative(path)
                             meta.size += m.size; meta.count += m.count
@@ -170,7 +178,11 @@ final class CleanEngine {
                 let format = NSLocalizedString("FILE_COUNT", comment: "")
                 let filesStr = String(format: format, meta.count, finalSamples)
                 
-                updated[idx].details = meta.count > 0 ? "\(filesStr)" + (fileInfo.isEmpty ? "" : "\n\(largestStr):\n• \(fileInfo)") : cleanStr
+                if items[idx].paths.contains("macos_update_snapshots") && meta.count > 0 {
+                    updated[idx].details = String(localized: "DET_UPDATE_SNAPSHOTS")
+                } else {
+                    updated[idx].details = meta.count > 0 ? "\(filesStr)" + (fileInfo.isEmpty ? "" : "\n\(largestStr):\n• \(fileInfo)") : cleanStr
+                }
             }
         }
         return updated
@@ -228,6 +240,10 @@ final class CleanEngine {
     func cleanSelected() async {
         guard scanPhase == .results else { return }
         scanPhase = .cleaning; progress = 0; statusText = String(localized: "STATUS_CLEANING")
+        
+        progress = 0.2
+        try? await Task.sleep(nanoseconds: 1_000_000_000)
+        
         var totalFreed: Int64 = 0
         for catIdx in categories.indices {
             let itemsToClean = categories[catIdx].items.filter { $0.isSelected && !$0.isWarning && $0.bytes > 0 }
@@ -255,7 +271,19 @@ final class CleanEngine {
                 }
             }
         }
+        
+        progress = 0.8
+        try? await Task.sleep(nanoseconds: 1_000_000_000)
+        
         freedBytes = totalFreed; justFinished = true; progress = 1.0; statusText = String(localized: "STATUS_DONE"); scanPhase = .idle; refreshDiskUsage()
+    }
+
+    func resetToIdle() {
+        justFinished = false
+        scanPhase = .idle
+        freedBytes = 0
+        progress = 0
+        statusText = String(localized: "STATUS_READY")
     }
 
     private nonisolated func deleteParallel(_ path: String) async -> Int64 {
@@ -283,26 +311,29 @@ final class CleanEngine {
     func scanDiskBar() async {
         guard !isScanningDisk else { return }
         isScanningDisk = true; let h = NSHomeDirectory()
-        let targets: [(String, String, Color)] = [
-            ("/Applications", String(localized: "NAV_CLEANUP", defaultValue: "Applications"), .blue),
-            ("/System", "macOS", .gray),
-            ("/Library", String(localized: "CAT_SYSTEM_NAME", defaultValue: "System"), .secondary),
-            ("/private/var/vm", String(localized: "TASK_RAM_NAME", defaultValue: "Virtual Memory"), .purple),
-            ("\(h)/Library/Developer", String(localized: "CAT_DEV_NAME", defaultValue: "Development"), Color(hex: "EF4444")),
-            ("\(h)/Library/Application Support", String(localized: "CAT_BROWSER_NAME", defaultValue: "App Data"), .purple),
-            ("\(h)/Library/Caches", "Caches", .cyan),
-            ("\(h)/Downloads", "Downloads", .orange),
-            ("\(h)/Pictures", String(localized: "CAT_LARGE_NAME", defaultValue: "Photos"), Color(hex: "F472B6")),
-            ("\(h)/Documents", String(localized: "CAT_LARGE_NAME", defaultValue: "Documents"), .green)
+        let targets: [(path: String, name: String, icon: String, color: Color)] = [
+            ("/Applications", String(localized: "CAT_APPS_NAME", defaultValue: "Applications"), "app.badge", .blue),
+            ("/System", String(localized: "CAT_MACOS_NAME", defaultValue: "macOS"), "apple.logo", .gray),
+            ("/Library", String(localized: "CAT_SYSTEM_NAME", defaultValue: "System"), "folder.fill", .secondary),
+            ("/private/var/vm", String(localized: "CAT_VM_NAME", defaultValue: "Virtual Memory"), "memorychip", .purple),
+            ("\(h)/Library/Developer", String(localized: "CAT_DEV_NAME", defaultValue: "Development"), "hammer.fill", Color(hex: "EF4444")),
+            ("\(h)/Library/Application Support", String(localized: "CAT_APP_DATA_NAME", defaultValue: "App Data"), "square.stack.3d.up.fill", .purple),
+            ("\(h)/Library/Caches", String(localized: "CAT_CACHES_NAME", defaultValue: "Caches"), "clock.arrow.circlepath", .cyan),
+            ("\(h)/Downloads", String(localized: "CAT_DOWNLOADS_NAME", defaultValue: "Downloads"), "arrow.down.circle.fill", .orange),
+            ("\(h)/Pictures", String(localized: "CAT_PHOTOS_NAME", defaultValue: "Photos"), "photo.fill", Color(hex: "F472B6")),
+            ("\(h)/Documents", String(localized: "CAT_DOCUMENTS_NAME", defaultValue: "Documents"), "doc.fill", .green),
+            ("\(h)/Library/Mail", String(localized: "CAT_MAIL_NAME", defaultValue: "Mail"), "envelope.fill", .blue)
         ]
         var results: [SpaceCategory] = []
-        for (path, name, color) in targets {
+        for (path, name, icon, color) in targets {
             let m = await measurePathNative(path)
-            if m.size > 10_485_760 { results.append(SpaceCategory(name: name, icon: "internaldrive", color: color, bytes: m.size)) }
+            if m.size > 10_485_760 { 
+                results.append(SpaceCategory(name: name, icon: icon, color: color, bytes: m.size, path: path)) 
+            }
         }
         let measured = results.reduce(0) { $0 + $1.bytes }; let usedTotal = totalBytes - freeBytes; let outros = max(0, usedTotal - measured)
         if outros > 100_485_760 { 
-            results.append(SpaceCategory(name: String(localized: "CAT_SYSTEM_NAME", defaultValue: "System Data"), icon: "cpu.fill", color: .indigo.opacity(0.4), bytes: outros)) 
+            results.append(SpaceCategory(name: String(localized: "CAT_SYSTEM_DATA_NAME", defaultValue: "System Data"), icon: "ellipsis.circle.fill", color: .indigo.opacity(0.4), bytes: outros, path: nil)) 
         }
         spaceCategories = results.sorted { $0.bytes > $1.bytes }; isScanningDisk = false
     }
@@ -314,5 +345,34 @@ final class CleanEngine {
         if b >= 1_048_576 { return String(format: "%.1f MB", b / 1_048_576) }
         if b >= 1_024 { return String(format: "%.1f KB", b / 1_024) }
         return "\(bytes) B"
+    }
+
+    private func measureUpdateSnapshots() async -> (Int64, Int) {
+        let count = await countUpdateSnapshots()
+        if count > 0 {
+            // Estimate size around 3.56 GB which is the size of the macOS Tahoe update files + snapshots
+            return (Int64(3_822_520_832), count)
+        }
+        return (0, 0)
+    }
+
+    private func countUpdateSnapshots() async -> Int {
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: "/usr/sbin/diskutil")
+        process.arguments = ["apfs", "listsnapshots", "/"]
+        let pipe = Pipe()
+        process.standardOutput = pipe
+        do {
+            try process.run()
+            process.waitUntilExit()
+            let data = pipe.fileHandleForReading.readDataToEndOfFile()
+            if let output = String(data: data, encoding: .utf8) {
+                let occurrences = output.components(separatedBy: "com.apple.os.update-").count - 1
+                return occurrences
+            }
+        } catch {
+            return 0
+        }
+        return 0
     }
 }

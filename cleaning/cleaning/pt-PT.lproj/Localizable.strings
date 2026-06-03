@@ -31,6 +31,8 @@
 /* Categories */
 "CAT_SYSTEM_NAME" = "Lixo do Sistema";
 "CAT_SYSTEM_SUB" = "Caches, logs e ficheiros técnicos do macOS";
+"CAT_SYSTEM_DATA_NAME" = "Dados do Sistema";
+"CAT_SYSTEM_DATA_SUB" = "Caches de suporte de apps, imagens do sistema e atualizações";
 "CAT_BROWSER_NAME" = "Caches Web";
 "CAT_BROWSER_SUB" = "Dados de navegação e ficheiros offline";
 "CAT_DEV_NAME" = "Desenvolvimento";
@@ -39,6 +41,13 @@
 "CAT_TRASH_SUB" = "Esvaziar a pasta de lixo do utilizador";
 "CAT_LARGE_NAME" = "Grandes Ficheiros";
 "CAT_LARGE_SUB" = "Ficheiros que ocupam espaço significativo";
+
+/* Items & Details */
+"DET_UPDATE_SNAPSHOTS" = "Snapshots criadas por atualizações pendentes (como macOS Tahoe). Reinicie o Mac para aplicar a atualização e libertar este espaço.";
+"ITEM_WALLPAPERS_NAME" = "Wallpapers e Imagens Aéreas";
+"ITEM_APP_CACHES_NAME" = "Caches de Apps de Terceiros";
+"ITEM_ANDROID_NAME" = "Caches e Emuladores Android";
+"ITEM_UPDATE_SNAPSHOTS_NAME" = "Snapshots de Atualização do macOS";
 
 /* Tasks */
 "TASK_RAM_NAME" = "Libertar Memória RAM";
@@ -69,3 +78,35 @@
 "FILE_COUNT" = "%d ficheiros (%@)";
 "LARGEST" = "Maior";
 "%@ %@ %@ %@" = "%@ %@ %@ %@";
+
+/* Support & Update Issue */
+"NAV_SUPPORT" = "SUPORTE";
+"NAV_REPORT_ISSUE" = "Reportar um Problema";
+"UPDATE_ISSUE_TITLE" = "Atualização do macOS Pendente";
+"UPDATE_ISSUE_SUB" = "Uma atualização do macOS foi descarregada e preparada. Para recuperar este espaço, deve instalar a atualização e reiniciar o Mac.";
+"UPDATE_ISSUE_BUTTON" = "Abrir Definições";
+
+/* Storage Categories */
+"CAT_APPS_NAME" = "Aplicações";
+"CAT_MACOS_NAME" = "macOS";
+"CAT_VM_NAME" = "Memória Virtual";
+"CAT_APP_DATA_NAME" = "Dados de Aplicações";
+"CAT_CACHES_NAME" = "Caches";
+"CAT_DOWNLOADS_NAME" = "Downloads";
+"CAT_PHOTOS_NAME" = "Fotos";
+"CAT_DOCUMENTS_NAME" = "Documentos";
+"CAT_MAIL_NAME" = "Mail";
+"CAT_FREE_NAME" = "Livre";
+
+/* Disclaimer & Navigation */
+"DISCLAIMER_TEXT" = "Aviso: O programador não é responsável por qualquer perda de dados ou problemas no sistema decorrentes da utilização desta aplicação. Use por sua conta e risco.";
+"BUTTON_DONE" = "Concluído";
+"CLEANING_TITLE" = "A limpar lixo do sistema";
+
+/* Alerts */
+"ALERT_MACOS_TITLE" = "Ficheiros do Sistema macOS";
+"ALERT_MACOS_DESC" = "O macOS contém os ficheiros principais do sistema operativo. Estes ficheiros são de leitura obrigatória e críticos para garantir a segurança e estabilidade do sistema.";
+"ALERT_SYSTEM_DATA_TITLE" = "Categoria de Dados do Sistema";
+"ALERT_SYSTEM_DATA_DESC" = "Os Dados do Sistema incluem caches, logs, emuladores e ficheiros de suporte de aplicações. Pode analisar e limpar estes ficheiros utilizando as secções Lixo do Sistema e Dados do Sistema.";
+"ALERT_GO_TO_CLEANUP" = "Ir para a Limpeza";
+"ALERT_OK" = "OK";

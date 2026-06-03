@@ -12,6 +12,10 @@ struct OverviewView: View {
                         permissionBanner
                     }
                     
+                    if let updateItem = engine.categories.flatMap({ $0.items }).first(where: { $0.paths.contains("macos_update_snapshots") }), updateItem.bytes > 0 {
+                        updateIssueBanner
+                    }
+                    
                     storageSection
                     
                     if engine.scanPhase == .idle {
@@ -20,16 +24,20 @@ struct OverviewView: View {
                     
                     scanButtons
                     
-                    if engine.scanPhase != .idle {
+                    if engine.scanPhase == .scanning {
                         scanProgressSection
                     }
                     
-                    if engine.scanPhase == .results || engine.scanPhase == .cleaning {
+                    if engine.scanPhase == .results {
                         categoryResults
                     }
                     
-                    if engine.justFinished {
-                        completionRow
+                    VStack {
+                        Text(String(localized: "DISCLAIMER_TEXT"))
+                            .font(.system(size: 10))
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
+                            .padding(.top, 24)
                     }
                 }
                 .padding(32)
@@ -167,6 +175,34 @@ struct OverviewView: View {
             
             Button(String(localized: "PERM_FDA_BUTTON")) {
                 engine.requestFullDiskAccess()
+            }
+            .buttonStyle(.bordered)
+        }
+        .padding()
+        .appleCard()
+    }
+
+    private var updateIssueBanner: some View {
+        HStack(spacing: 16) {
+            Image(systemName: "exclamationmark.triangle.fill")
+                .font(.title2)
+                .foregroundStyle(.orange)
+            
+            VStack(alignment: .leading, spacing: 4) {
+                Text(String(localized: "UPDATE_ISSUE_TITLE"))
+                    .font(.headline)
+                Text(String(localized: "UPDATE_ISSUE_SUB"))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            
+            Spacer()
+            
+            Button(String(localized: "UPDATE_ISSUE_BUTTON")) {
+                if let url = URL(string: "x-apple.systempreferences:com.apple.preferences.softwareupdate") {
+                    NSWorkspace.shared.open(url)
+                }
             }
             .buttonStyle(.bordered)
         }

@@ -13,6 +13,14 @@ struct MainWindowView: View {
         .environment(engine)
         .frame(minWidth: 920, minHeight: 620)
         .onAppear { engine.refreshDiskUsage() }
+        .onChange(of: engine.currentTab) { _, newValue in
+            selection = newValue
+        }
+        .onChange(of: selection) { _, newValue in
+            if let newValue {
+                engine.currentTab = newValue
+            }
+        }
     }
 }
 
@@ -52,6 +60,17 @@ struct SidebarView: View {
                     .tag(cat.id)
                 }
             }
+
+            Section(String(localized: "NAV_SUPPORT")) {
+                Button {
+                    if let url = URL(string: "https://github.com/KelvinEuclides/Clean-My/issues") {
+                        NSWorkspace.shared.open(url)
+                    }
+                } label: {
+                    Label(String(localized: "NAV_REPORT_ISSUE"), systemImage: "exclamationmark.bubble")
+                }
+                .buttonStyle(.plain)
+            }
         }
         .listStyle(.sidebar)
         .navigationSplitViewColumnWidth(min: 220, ideal: 240, max: 280)
@@ -83,17 +102,88 @@ struct ScanAreaView: View {
 
     var body: some View {
         Group {
-            switch activeView {
-            case "maintenance": OptimizationView()
-            default:
-                if let cat = engine.categories.first(where: { $0.id == activeView }) {
-                    SingleCategoryView(categoryID: cat.id)
-                } else {
-                    OverviewView()
+            if engine.scanPhase == .cleaning {
+                CleaningProgressView()
+            } else if engine.justFinished && engine.scanPhase == .idle {
+                CleanCompletionView()
+            } else {
+                switch activeView {
+                case "maintenance": OptimizationView()
+                default:
+                    if let cat = engine.categories.first(where: { $0.id == activeView }) {
+                        SingleCategoryView(categoryID: cat.id)
+                    } else {
+                        OverviewView()
+                    }
                 }
             }
         }
         .environment(engine)
+    }
+}
+
+// MARK: - Dedicated Cleaning Views
+struct CleaningProgressView: View {
+    @Environment(CleanEngine.self) private var engine
+
+    var body: some View {
+        VStack {
+            Spacer()
+            VStack(spacing: 32) {
+                Text(String(localized: "CLEANING_TITLE"))
+                    .font(.title2.bold())
+                ScanProgressRing(progress: engine.progress, statusText: engine.statusText, size: 160)
+            }
+            .padding(40)
+            .appleCard()
+            Spacer()
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(VisualEffectView(material: .windowBackground, blendingMode: .withinWindow))
+    }
+}
+
+struct CleanCompletionView: View {
+    @Environment(CleanEngine.self) private var engine
+    @State private var animateCheckmark = false
+
+    var body: some View {
+        VStack {
+            Spacer()
+            VStack(spacing: 24) {
+                Image(systemName: "checkmark.circle.fill")
+                    .font(.system(size: 72))
+                    .foregroundStyle(.green.gradient)
+                    .symbolEffect(.bounce, value: animateCheckmark)
+                
+                Text(String(localized: "CLEAN_COMPLETED"))
+                    .font(.title.bold())
+                
+                let freedFormat = NSLocalizedString("FREED_SPACE", comment: "")
+                Text(String(format: freedFormat, engine.freedDisplay))
+                    .font(.title3.bold())
+                    .foregroundStyle(.secondary)
+                
+                Button {
+                    engine.resetToIdle()
+                } label: {
+                    Text(String(localized: "BUTTON_DONE"))
+                        .font(.headline)
+                        .frame(minWidth: 140, minHeight: 32)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .padding(.top, 16)
+            }
+            .padding(48)
+            .appleCard()
+            Spacer()
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(VisualEffectView(material: .windowBackground, blendingMode: .withinWindow))
+        .onAppear {
+            animateCheckmark.toggle()
+        }
     }
 }
 

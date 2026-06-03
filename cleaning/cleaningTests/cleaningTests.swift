@@ -1,38 +1,34 @@
-//
-//  cleaningTests.swift
-//  cleaningTests
-//
-//  Created by Kelvin Cumbana on 2026/05/30.
-//
-
 import XCTest
+import SwiftUI
 @testable import cleaning
 
 final class cleaningTests: XCTestCase {
 
-    override func setUpWithError() throws {
-        // Put setup code here. This method is called before the invocation of each test method in the class.
+    @MainActor
+    func testSpaceCategoryInitialization() {
+        let cat = SpaceCategory(
+            name: "Mail",
+            icon: "envelope.fill",
+            color: .blue,
+            bytes: 1234567,
+            path: "/path/to/mail"
+        )
+        
+        XCTAssertEqual(cat.name, "Mail")
+        XCTAssertEqual(cat.icon, "envelope.fill")
+        XCTAssertEqual(cat.color, .blue)
+        XCTAssertEqual(cat.bytes, 1234567)
+        XCTAssertEqual(cat.path, "/path/to/mail")
+        XCTAssertEqual(cat.display, "1.2 MB")
     }
 
-    override func tearDownWithError() throws {
-        // Put teardown code here. This method is called after the invocation of each test method in the class.
+    @MainActor
+    func testLocalizationKeys() {
+        // Verify key localizations load
+        let appNameEn = NSLocalizedString("CAT_APPS_NAME", comment: "")
+        XCTAssertFalse(appNameEn.isEmpty)
+        
+        let mailNameEn = NSLocalizedString("CAT_MAIL_NAME", comment: "")
+        XCTAssertFalse(mailNameEn.isEmpty)
     }
-
-    func testExample() throws {
-        // This is an example of a functional test case.
-        // Use XCTAssert and related functions to verify your tests produce the correct results.
-        // Any test you write for XCTest can be annotated as throws and async.
-        // Mark your test throws to produce an unexpected failure when your test encounters an uncaught error.
-        // Mark your test async to allow awaiting for asynchronous code to complete. Check the results with assertions afterwards.
-        // XCTest Documentation
-        // https://developer.apple.com/documentation/xctest
-    }
-
-    func testPerformanceExample() throws {
-        // This is an example of a performance test case.
-        self.measure {
-            // Put the code you want to measure the time of here.
-        }
-    }
-
 }

@@ -69,6 +69,27 @@ extension CleanCategory {
                 ]
             ),
             CleanCategory(
+                id: "system_data",
+                name: String(localized: "CAT_SYSTEM_DATA_NAME"),
+                icon: "cpu.fill",
+                color: .indigo,
+                subtitle: String(localized: "CAT_SYSTEM_DATA_SUB"),
+                items: [
+                    CleanItem(String(localized: "ITEM_WALLPAPERS_NAME"), ["\(h)/Library/Application Support/com.apple.wallpaper"], icon: "photo.on.rectangle.angled"),
+                    CleanItem(String(localized: "ITEM_UPDATE_SNAPSHOTS_NAME"), ["macos_update_snapshots"], icon: "clock.arrow.circlepath", warning: true),
+                    CleanItem(String(localized: "ITEM_APP_CACHES_NAME"), [
+                        "\(h)/Library/Application Support/Claude/Cache",
+                        "\(h)/Library/Application Support/Claude/vm_bundles",
+                        "\(h)/Library/Application Support/Spotify/PersistentCache"
+                    ], icon: "square.stack.3d.up"),
+                    CleanItem(String(localized: "ITEM_ANDROID_NAME"), [
+                        "\(h)/Library/Android/sdk/system-images",
+                        "\(h)/.android/avd",
+                        "\(h)/.android/cache"
+                    ], icon: "play.circle", warning: true),
+                ]
+            ),
+            CleanCategory(
                 id: "browser", 
                 name: String(localized: "CAT_BROWSER_NAME"), 
                 icon: "globe",
